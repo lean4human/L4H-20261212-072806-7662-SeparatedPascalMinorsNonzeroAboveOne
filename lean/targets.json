@@ -24,6 +24,30 @@
           "value": "这道题考察列指标全都小于行指标时，将帕斯卡子矩阵的每个元素取大于一的实数次幂，是否在任意阶数下都保持可逆性。"
         }
       },
+      "review": {
+        "boundary_cases": "The source’s nonempty index lists require positive size. A singleton is allowed, equality between a column and a row is excluded, and the real exponent condition is strict at one.",
+        "correspondence": {
+          "conclusion": "The ordinary real determinant of the powered submatrix is nonzero for every admissible choice. The question is formalized in the affirmative direction so that it can be proved or refuted.",
+          "correspondence": "Finite position types encode the two equally long lists. The natural domains, boundedness and monotonicity plus all-pairs separation encode exactly the written chain.",
+          "definitions": "The source uses a finite lower triangular Pascal matrix and its entrywise real power. The target computes the same selected entries from the row and column binomial coefficients.",
+          "hypotheses": "The ambient indices lie from zero to the chosen upper bound. Both index lists are strictly increasing, every column precedes every row, the minor size is positive and the real exponent exceeds one.",
+          "reviewer": "site-review-6mugttffowvqVS618q6J8T-G0srMkbVNUhQgWeeRh6Y",
+          "scope": "VSP’s separately written fifth-revision question governs the target. The previously registered universal strict-positivity assertion for positive real exponents is credited as a related question.",
+          "source_statement": "The added paragraph in revision five of MathOverflow question 515594 asks whether every minor specified just above it has nonzero determinant at every real exponent greater than one."
+        },
+        "dependencies": "The Lean target imports Mathlib and uses its binomial coefficient, real power, finite indices and matrix determinant. The related Trureturing refutation is recorded for attribution.",
+        "domains": "The ambient upper bound, list size and individual indices are natural numbers, list positions range over the finite index type, and the exponent and matrix entries are real.",
+        "evidence": {
+          "audit_sha256": "1ff97236e0532816b8179a7cc32782f7828a688641695c310ecc6ce01a5af94c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a266a53d0360dc24135e468c86f83064dc75560770e7fc902d1e0d6ca660692"
+        },
+        "nonvacuity": "An upper index of one permits row one and column zero in a singleton minor at exponent two. All hypotheses hold and its determinant equals one.",
+        "preparer": "site-publication-68f263d76731f2409594688103ff5554b2524d6a",
+        "reviewer": "site-review-6mugttffowvqVS618q6J8T-G0srMkbVNUhQgWeeRh6Y",
+        "source_sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf",
+        "target_digest": "47fc69c2bf465b3623e915ec2bedb1007b0f481e3a92bff4cd13a8235e0d5ae8"
+      },
       "source": {
         "authors": [
           "VSP"
@@ -34,7 +58,7 @@
         "revision": "68f263d76731f2409594688103ff5554b2524d6a",
         "sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "47fc69c2bf465b3623e915ec2bedb1007b0f481e3a92bff4cd13a8235e0d5ae8"
     }
   }
