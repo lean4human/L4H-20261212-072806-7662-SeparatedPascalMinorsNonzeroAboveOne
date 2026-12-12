@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer and let $A$ be the lower triangular Pascal matrix with $A_{ij}=\\binom{i}{j}$ for $0\\le i,j\\le n$.",
+      "id": "pascal-matrix",
+      "lean_fragment": "Real.rpow (Nat.choose (alpha i) (beta j) : ℝ) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form its Hadamard power by raising each entry to the real exponent $r$.",
+      "id": "entrywise-power",
+      "lean_fragment": "Matrix.of fun i j : Fin k =>\n      Real.rpow (Nat.choose (alpha i) (beta j) : ℝ) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive minor order $k$, every choice of row and column indices satisfying the conditions below, and every real $r>1$, must",
+      "id": "universal-range",
+      "lean_fragment": "∀ (n k : ℕ) (alpha beta : Fin k → ℕ) (r : ℝ),\n    0 < k →\n    1 < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row indices $\\alpha_1,\\ldots,\\alpha_k$ and column indices $\\beta_1,\\ldots,\\beta_k$ are integers satisfying\n\n$$0\\le \\beta_1<\\cdots<\\beta_k<\\alpha_1<\\cdots<\\alpha_k\\le n.$$",
+      "id": "separated-indices",
+      "lean_fragment": "(∀ i j : Fin k, i < j → alpha i < alpha j) →\n    (∀ i j : Fin k, i < j → beta i < beta j) →\n    (∀ i : Fin k, alpha i ≤ n) →\n    (∀ j : Fin k, beta j ≤ n) →\n    (∀ i j : Fin k, beta j < alpha i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive minor order $k$, every choice of row and column indices satisfying the conditions below, and every real $r>1$, must\n\n$$\\det\\!\\left[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\right]_{i,j=1}^{k}\\ne 0$$\n\nhold?",
+      "id": "nonzero-determinant",
+      "lean_fragment": "Matrix.det (Matrix.of fun i j : Fin k =>\n      Real.rpow (Nat.choose (alpha i) (beta j) : ℝ) r) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68f263d76731f2409594688103ff5554b2524d6a",
+  "reading": {
+    "en": {
+      "contribution": "The registration states the question for all positive minor sizes and all admissible indices in every finite lower triangular Pascal matrix. It expresses invertibility by a nonzero determinant over the reals.",
+      "credit": "VSP added this question to revision five of MathOverflow question 515594 on 30 September 2026. Trureturing refuted the earlier strict-positivity question with a negative minor at exponent one tenth.",
+      "motivation": "VSP’s follow-up asks whether strict separation of column and row indices ensures that Pascal minors remain invertible at every real entrywise power greater than one.",
+      "statement": "Let $n$ be a nonnegative integer and let $A$ be the lower triangular Pascal matrix with $A_{ij}=\\binom{i}{j}$ for $0\\le i,j\\le n$. Form its Hadamard power by raising each entry to the real exponent $r$. For every positive minor order $k$, every choice of row and column indices satisfying the conditions below, and every real $r>1$, must\n\n$$\\det\\!\\left[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\right]_{i,j=1}^{k}\\ne 0$$\n\nhold?",
+      "title": "Nonvanishing of strictly separated Pascal minors under real entrywise powers above one"
+    },
+    "zh": {
+      "contribution": "形式化命题覆盖每个有限下三角帕斯卡矩阵、所有正整数子式阶数和所有合格的行列指标，用实数行列式非零刻画所得方阵的可逆性。",
+      "credit": "VSP 于 2026 年 9 月 30 日在 MathOverflow 第 515594 题第五版追加本问。Trureturing 曾以指数为十分之一时的负子式否证先前的严格正性问题。",
+      "motivation": "当帕斯卡子矩阵的每个列指标都严格小于每个行指标时，VSP 追问任取大于一的实数次幂作逐项运算，所得子矩阵是否仍然可逆。",
+      "statement": "设 $n$ 为非负整数。下三角帕斯卡矩阵 $A$ 在 $0\\le i,j\\le n$ 时的元素为 $A_{ij}=\\binom{i}{j}$。将每个元素取实指数 $r$ 的幂，得到 $A$ 的逐项幂。对于任意正整数阶数 $k$、任意满足下列条件的行列指标和任意实数 $r>1$，下式是否总成立？\n\n$$\\det\\!\\left[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\right]_{i,j=1}^{k}\\ne 0.$$",
+      "title": "实指数大于一时帕斯卡矩阵逐项幂中严格分离子式的非零性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-072806-7662-SeparatedPascalMinorsNonzeroAboveOne",
+  "review_scope": {
+    "boundary_cases": "The source’s nonempty index lists require positive size. A singleton is allowed, equality between a column and a row is excluded, and the real exponent condition is strict at one.",
+    "correspondence": {
+      "conclusion": "The ordinary real determinant of the powered submatrix is nonzero for every admissible choice. The question is formalized in the affirmative direction so that it can be proved or refuted.",
+      "correspondence": "Finite position types encode the two equally long lists. The natural domains, boundedness and monotonicity plus all-pairs separation encode exactly the written chain.",
+      "definitions": "The source uses a finite lower triangular Pascal matrix and its entrywise real power. The target computes the same selected entries from the row and column binomial coefficients.",
+      "hypotheses": "The ambient indices lie from zero to the chosen upper bound. Both index lists are strictly increasing, every column precedes every row, the minor size is positive and the real exponent exceeds one.",
+      "reviewer": "site-review-6mugttffowvqVS618q6J8T-G0srMkbVNUhQgWeeRh6Y",
+      "scope": "VSP’s separately written fifth-revision question governs the target. The previously registered universal strict-positivity assertion for positive real exponents is credited as a related question.",
+      "source_statement": "The added paragraph in revision five of MathOverflow question 515594 asks whether every minor specified just above it has nonzero determinant at every real exponent greater than one."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses its binomial coefficient, real power, finite indices and matrix determinant. The related Trureturing refutation is recorded for attribution.",
+    "domains": "The ambient upper bound, list size and individual indices are natural numbers, list positions range over the finite index type, and the exponent and matrix entries are real.",
+    "nonvacuity": "An upper index of one permits row one and column zero in a singleton minor at exponent two. All hypotheses hold and its determinant equals one.",
+    "preparer": "site-publication-68f263d76731f2409594688103ff5554b2524d6a",
+    "reviewer": "site-review-6mugttffowvqVS618q6J8T-G0srMkbVNUhQgWeeRh6Y",
+    "source_sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf",
+    "target_digest": "47fc69c2bf465b3623e915ec2bedb1007b0f481e3a92bff4cd13a8235e0d5ae8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "VSP"
+    ],
+    "locator": "MathOverflow question 515594, revision five, the separate question immediately after the row and column index inequalities. VSP asks whether the same determinant is nonzero for every real exponent greater than one.",
+    "path": "README.md",
+    "prior_credit": "VSP appended the nonvanishing question in revision five. Trureturing formally refuted the original positivity question using a minor of order three at exponent one tenth. The follow-up is adapted under Creative Commons Attribution-ShareAlike 4.0 International.",
+    "revision": "68f263d76731f2409594688103ff5554b2524d6a",
+    "sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf"
+  },
+  "source_digest": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf",
+  "sources": {
+    "README.md": {
+      "sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (alpha beta : Fin k → ℕ) (r : ℝ),\n    0 < k →\n    1 < r →\n    (∀ i j : Fin k, i < j → alpha i < alpha j) →\n    (∀ i j : Fin k, i < j → beta i < beta j) →\n    (∀ i : Fin k, alpha i ≤ n) →\n    (∀ j : Fin k, beta j ≤ n) →\n    (∀ i j : Fin k, beta j < alpha i) →\n    Matrix.det (Matrix.of fun i j : Fin k =>\n      Real.rpow (Nat.choose (alpha i) (beta j) : ℝ) r) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "47fc69c2bf465b3623e915ec2bedb1007b0f481e3a92bff4cd13a8235e0d5ae8"
+  },
+  "target_id": "proposition"
+}

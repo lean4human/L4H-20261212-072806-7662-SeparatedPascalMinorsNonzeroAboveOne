@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The usual zero entries above the diagonal of the ambient Pascal matrix are never used, since every selected column index is strictly below every selected row index.",
+      "clause": "pascal-matrix",
+      "conclusion": "The determinant entries are precisely those of the specified Pascal family after the entrywise power, fixing the ambient matrix for each upper index.",
+      "definitions": "The binomial coefficient takes the row natural number as its upper argument and the column natural number as its lower argument, followed by coercion to the reals.",
+      "dependencies": "Mathlib supplies the natural binomial coefficient and the real coercion. The total nonnegativity mentioned in the post describes this fixed family.",
+      "hypotheses": "The row and column upper bounds place every selected entry in the prescribed finite Pascal matrix. Natural indices supply the common lower bound zero.",
+      "nonvacuity": "In the ambient matrix with upper index one, row one and column zero give the allowed binomial coefficient one.",
+      "quantifiers": "The ambient upper index is universally quantified as a natural number. Selected entries are evaluated at every row and column position of the minor.",
+      "scope_and_credit": "This Pascal family is defined in the common opening paragraph of VSP’s post and is inherited by the follow-up in revision five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is outside the assertion. The real-power expression supports noninteger exponents on all selected entries.",
+      "clause": "entrywise-power",
+      "conclusion": "The determinant is taken after forming the powered entries, so the operation concerns the entrywise power of the selected submatrix.",
+      "definitions": "The matrix is constructed by applying the real power function to each binomial coefficient after real coercion.",
+      "dependencies": "Mathlib supplies the real power operation, which is applied directly to each selected binomial coefficient.",
+      "hypotheses": "The preceding exponent hypothesis is strict and real-valued. The separated indices ensure every selected binomial coefficient is positive.",
+      "nonvacuity": "At exponent two, the one-by-one minor at row one and column zero is an admissible entrywise power of one.",
+      "quantifiers": "For every admissible real exponent, the same exponent is used at every pair of row and column positions.",
+      "scope_and_credit": "The common setup of VSP’s post explicitly defines the Hadamard power by powering each entry. Revision five refers to the determinant of the same selected entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source lists first and last positions and therefore concerns positive sizes. The target excludes size zero and exponent one, and allows size one.",
+      "clause": "universal-range",
+      "conclusion": "The question becomes a universal implication asserting nonvanishing for each choice satisfying the conditions. A refutation would falsify this implication at an admissible choice.",
+      "definitions": "Two functions on the same finite position type specify equally long ordered lists. The ambient index bound and minor order are natural numbers.",
+      "dependencies": "Natural numbers, real numbers and finite position types come from Mathlib. The universal domain is given explicitly in the frozen proposition.",
+      "hypotheses": "The positive-size hypothesis and strict real exponent bound express the scope of the prose, with the later implications imposing the index conditions.",
+      "nonvacuity": "Taking ambient upper index one, size one, row one, column zero and exponent two makes the stated universal range nonempty.",
+      "quantifiers": "The formal target universally quantifies the ambient bound, minor size, both index functions and the real exponent before imposing the admissibility conditions.",
+      "scope_and_credit": "VSP’s added question explicitly sets the strict real exponent bound and refers back to the earlier choice of ambient Pascal matrix and minor indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows and columns may meet the ambient endpoints as the chain allows, and no selected row may equal a selected column. Size one has no internal comparisons.",
+      "clause": "separated-indices",
+      "conclusion": "These conditions select exactly the square minors described in the question. They apply before the real determinant is tested.",
+      "definitions": "The formal row and column functions index natural numbers. Position zero in the finite type corresponds to position one in the written lists.",
+      "dependencies": "The ordering and bounds are expressed using the standard natural and finite-position order relations supplied by Mathlib.",
+      "hypotheses": "For nonempty lists, the two monotonicity conditions and all-pairs separation are equivalent to the strict chain between the lists. The natural domains and upper bounds supply its two weak endpoints.",
+      "nonvacuity": "A row list consisting of one and a column list consisting of zero satisfy the entire chain when the ambient upper index is one.",
+      "quantifiers": "Each monotonicity implication ranges over all increasing positions, and strict separation compares every column position with every row position.",
+      "scope_and_credit": "The ordered chain is stated explicitly before VSP’s follow-up. The ambient endpoints follow from the earlier definition of the Pascal matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive or a negative determinant satisfies the comparison. Exponent one and the empty minor lie outside the declared domain.",
+      "clause": "nonzero-determinant",
+      "conclusion": "The Lean conclusion asserts inequality to zero. A counterexample must exhibit a zero determinant with all of the antecedents satisfied.",
+      "definitions": "The comparison uses the ordinary determinant of the real square matrix whose entries are the row-column binomial coefficients raised to the chosen exponent.",
+      "dependencies": "The determinant and the entry construction come from Mathlib. The frozen target directly defines the proposition using these operations.",
+      "hypotheses": "A valid instance must have positive size, a real exponent strictly greater than one, and both ordered natural index lists within the ambient bounds and strictly separated.",
+      "nonvacuity": "The singleton example with row one, column zero and exponent two gives determinant one and illustrates an admissible comparison.",
+      "quantifiers": "The determinant comparison follows all universally quantified choices and the assumptions on the size, exponent and index lists.",
+      "scope_and_credit": "VSP explicitly asks about nonvanishing in revision five. The Trureturing result addresses the earlier positivity question at exponent one tenth.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a266a53d0360dc24135e468c86f83064dc75560770e7fc902d1e0d6ca660692",
+  "repository": "lean4human/L4H-20261212-072806-7662-SeparatedPascalMinorsNonzeroAboveOne",
+  "reviewer_operation": "site-review-6mugttffowvqVS618q6J8T-G0srMkbVNUhQgWeeRh6Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed fifth revision gives the finite Pascal matrix, its real entrywise power, and the ordered row and column indices before asking its separate nonvanishing question. The frozen English manuscript, bilingual publication request and Lean target agree on the ambient bounds, positive size, all-pairs separation, strict exponent threshold and determinant comparison. The earlier positivity question and its later refutation are credited in their own scope.",
+  "source_digest": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf",
+  "target_id": "proposition"
+}
