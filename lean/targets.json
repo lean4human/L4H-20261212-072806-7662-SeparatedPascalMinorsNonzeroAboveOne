@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-072806-7662-SeparatedPascalMinorsNonzeroAboveOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a nonnegative integer and let $A$ be the lower triangular Pascal matrix with $A_{ij}=\\binom{i}{j}$ for $0\\le i,j\\le n$. Form its Hadamard power by raising each entry to the real exponent $r$. For every positive minor order $k$, every choice of row and column indices satisfying the conditions below, and every real $r>1$, must\n\n$$\\det\\!\\left[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\right]_{i,j=1}^{k}\\ne 0$$\n\nhold?",
+          "title": "Nonvanishing of strictly separated Pascal minors under real entrywise powers above one",
+          "value": "The question asks whether raising the entries of a Pascal minor to any real power greater than one preserves invertibility in every order when every column index precedes every row index."
+        },
+        "zh": {
+          "statement": "设 $n$ 为非负整数。下三角帕斯卡矩阵 $A$ 在 $0\\le i,j\\le n$ 时的元素为 $A_{ij}=\\binom{i}{j}$。将每个元素取实指数 $r$ 的幂，得到 $A$ 的逐项幂。对于任意正整数阶数 $k$、任意满足下列条件的行列指标和任意实数 $r>1$，下式是否总成立？\n\n$$\\det\\!\\left[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\right]_{i,j=1}^{k}\\ne 0.$$",
+          "title": "实指数大于一时帕斯卡矩阵逐项幂中严格分离子式的非零性",
+          "value": "这道题考察列指标全都小于行指标时，将帕斯卡子矩阵的每个元素取大于一的实数次幂，是否在任意阶数下都保持可逆性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "VSP"
+        ],
+        "locator": "MathOverflow question 515594, revision five, the separate question immediately after the row and column index inequalities. VSP asks whether the same determinant is nonzero for every real exponent greater than one.",
+        "path": "README.md",
+        "prior_credit": "VSP appended the nonvanishing question in revision five. Trureturing formally refuted the original positivity question using a minor of order three at exponent one tenth. The follow-up is adapted under Creative Commons Attribution-ShareAlike 4.0 International.",
+        "revision": "68f263d76731f2409594688103ff5554b2524d6a",
+        "sha256": "9628997998125c85cb0d6c8ce1fcc329ccca45d5b8ba05993b177c51f49cffaf"
+      },
+      "state": "preparing",
+      "target_digest": "47fc69c2bf465b3623e915ec2bedb1007b0f481e3a92bff4cd13a8235e0d5ae8"
+    }
+  }
 }
